@@ -5,7 +5,7 @@ from pathlib import Path
 
 import coloredlogs
 
-from app import config
+from app.utils.config import get_config
 
 
 def setup() -> None:
@@ -13,13 +13,9 @@ def setup() -> None:
     log_format = logging.Formatter(format_string)
     root_logger = logging.getLogger()
 
-    if config.app.debug_mode:
-        root_logger.setLevel(logging.DEBUG)
-    else:
-        root_logger.setLevel(logging.INFO)
+    root_logger.setLevel(getattr(logging, get_config().app.log_level))
 
     log_file = Path("logs.log")
-
     log_file.parent.mkdir(exist_ok=True)
 
     file_handler = logging.handlers.RotatingFileHandler(
@@ -33,9 +29,14 @@ def setup() -> None:
 
     logging.getLogger("asyncio").setLevel(logging.WARNING)
     logging.getLogger("apscheduler").setLevel(logging.ERROR)
+    logging.getLogger("sqlalchemy.engine").setLevel(logging.WARNING)
 
-    if config.app.debug_mode:
-        logging.getLogger("disnake.gateway").setLevel(logging.ERROR)
+    class HealthCheckFilter(logging.Filter):
+        def filter(self, record: logging.LogRecord) -> bool:
+            return "/health" not in record.getMessage()
+
+    uvicorn_access = logging.getLogger("uvicorn.access")
+    uvicorn_access.addFilter(HealthCheckFilter())
 
     coloredlogs.DEFAULT_LEVEL_STYLES = {
         **coloredlogs.DEFAULT_LEVEL_STYLES,
@@ -46,4 +47,6 @@ def setup() -> None:
 
     coloredlogs.DEFAULT_LOG_FORMAT = format_string
 
-    coloredlogs.install(level=logging.INFO, stream=sys.stdout)
+    coloredlogs.install(
+        level=getattr(logging, get_config().app.log_level), stream=sys.stdout
+    )
