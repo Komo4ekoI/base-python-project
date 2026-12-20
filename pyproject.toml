@@ -1,0 +1,34 @@
+[project]
+name = "base-python-project"
+version = "0.1.0"
+description = "Base python project template"
+authors = [
+    {name = "Vadym Teliatnyk",email = "laivhakin@gmail.com"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "python-dotenv (>=1.2.4,<2.0.0)",
+    "coloredlogs (>=15.0.1,<16.0.0)"
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.black]
+
+
+[dependency-groups]
+dev = [
+    "black[d] (>=26.12.0,<27.0.0)",
+    "pytest (>=9.2.0,<10.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "ruff (>=0.17.8,<0.18.0)",
+    "mypy (>=2.5.0,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
