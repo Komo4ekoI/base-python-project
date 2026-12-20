@@ -48,7 +48,7 @@ select = [
 ]
 ignore = [
     "E501",
-    "UP007",
+    "UP045",
 ]
 
 [tool.poe.tasks]
@@ -57,12 +57,15 @@ fmt = [
     { cmd = "black ." },
     { cmd = "ruff check --fix ." },
 ]
-check = [
+watch = "watchfiles --filter python 'poe check' ."
+
+[tool.poe.tasks.check]
+sequence = [
     { cmd = "isort --check --diff ." },
     { cmd = "black --check --diff ." },
     { cmd = "ruff check ." },
 ]
-watch = "watchfiles --filter python 'poe fmt' ."
+ignore_fail = "return_non_zero"
 
 [dependency-groups]
 dev = [
