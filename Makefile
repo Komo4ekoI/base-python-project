@@ -5,6 +5,7 @@ POE := $(POETRY) run poe
 
 install:
 	$(POETRY) install
+	$(POETRY) run pre-commit install
 
 fmt:
 	$(POE) fmt
