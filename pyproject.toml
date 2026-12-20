@@ -29,12 +29,6 @@ extend-exclude = '''
 )/
 '''
 
-[tool.isort]
-profile = "black"
-line_length = 88
-multi_line_output = 3
-include_trailing_comma = true
-
 [tool.ruff]
 line-length = 88
 target-version = "py313"
@@ -44,7 +38,8 @@ select = [
     "E",
     "F",
     "B",
-    "UP"
+    "UP",
+    "I",
 ]
 ignore = [
     "E501",
@@ -53,7 +48,6 @@ ignore = [
 
 [tool.poe.tasks]
 fmt = [
-    { cmd = "isort ." },
     { cmd = "black ." },
     { cmd = "ruff check --fix ." },
 ]
@@ -61,7 +55,6 @@ watch = "watchfiles --filter python 'poe check' ."
 
 [tool.poe.tasks.check]
 sequence = [
-    { cmd = "isort --check --diff ." },
     { cmd = "black --check --diff ." },
     { cmd = "ruff check ." },
 ]
@@ -74,7 +67,6 @@ dev = [
     "pytest-cov (>=7.1.0,<8.0.0)",
     "ruff (>=0.17.8,<0.18.0)",
     "mypy (>=2.5.0,<3.0.0)",
-    "isort (>=9.0.2,<10.0.0)",
     "watchfiles (>=1.3.0,<2.0.0)",
     "poethepoet (>=0.49.0,<0.50.0)",
     "pre-commit (>=4.7.0,<5.0.0)"

@@ -32,7 +32,7 @@ help:
 	@echo "Available targets:"
 	@echo "  install     - Install project dependencies"
 	@echo "  fmt         - Format code using black"
-	@echo "  check       - Run code checks (ruff, mypy, isort)"
+	@echo "  check       - Run code checks (ruff, mypy)"
 	@echo "  watch       - Watch for file changes and report issues (no auto-fix)"
 	@echo "  typecheck   - Run type checking with mypy"
 	@echo "  test        - Run tests with pytest"
